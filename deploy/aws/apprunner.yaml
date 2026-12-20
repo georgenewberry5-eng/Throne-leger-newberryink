@@ -1,0 +1,55 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: BLOCKO desk API on AWS App Runner
+
+Parameters:
+  GitHubConnectionArn:
+    Type: String
+    Description: ARN of an AWS App Runner GitHub connection with repository access
+  RepositoryUrl:
+    Type: String
+    Default: https://github.com/georgenewberry5-eng/Throne-leger-newberryink
+  Branch:
+    Type: String
+    Default: miniature-bassoon
+
+Resources:
+  BlockoDeskService:
+    Type: AWS::AppRunner::Service
+    Properties:
+      ServiceName: blocko-desk
+      SourceConfiguration:
+        AuthenticationConfiguration:
+          ConnectionArn: !Ref GitHubConnectionArn
+        AutoDeploymentsEnabled: false
+        CodeRepository:
+          RepositoryUrl: !Ref RepositoryUrl
+          SourceCodeVersion:
+            Type: BRANCH
+            Value: !Ref Branch
+          CodeConfiguration:
+            ConfigurationSource: API
+            CodeConfigurationValues:
+              Runtime: NODEJS_22
+              BuildCommand: npm test
+              StartCommand: npm start
+              Port: "3000"
+              RuntimeEnvironmentVariables:
+                - Name: HOST
+                  Value: 0.0.0.0
+                - Name: NODE_ENV
+                  Value: production
+      HealthCheckConfiguration:
+        Protocol: HTTP
+        Path: /health
+        Interval: 10
+        Timeout: 5
+        HealthyThreshold: 1
+        UnhealthyThreshold: 5
+      InstanceConfiguration:
+        Cpu: 0.25 vCPU
+        Memory: 0.5 GB
+
+Outputs:
+  ServiceUrl:
+    Description: Public HTTPS URL of the deployed service
+    Value: !GetAtt BlockoDeskService.ServiceUrl
