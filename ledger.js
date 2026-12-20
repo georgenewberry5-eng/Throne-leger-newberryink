@@ -130,8 +130,29 @@ class Blockchain {
     this.chain = [new Block(0, "0", [])];
   }
 
+  hasTransactionId(id) {
+    if (this.pendingEntries.some((entry) => entry.id === id)) {
+      return true;
+    }
+
+    return this.chain.some((block) =>
+      block.txData.some((entry) => entry.id === id),
+    );
+  }
+
   appendPendingEntry(payload) {
-    this.pendingEntries.push(normalizeTransaction(payload));
+    const validationError = validateTransactionPayload(payload);
+    if (validationError) {
+      throw new Error(validationError);
+    }
+
+    const transaction = normalizeTransaction(payload);
+    if (this.hasTransactionId(transaction.id)) {
+      throw new Error("Duplicate transaction identifier.");
+    }
+
+    this.pendingEntries.push(transaction);
+    return transaction;
   }
 
   commitPendingEntries() {
@@ -181,7 +202,7 @@ class ApiGateway {
 
     if (
       this.entries.some((entry) => entry.id === payload.id) ||
-      this.blockchain.pendingEntries.some((entry) => entry.id === payload.id)
+      this.blockchain.hasTransactionId(payload.id)
     ) {
       return {
         statusCode: 409,
