@@ -6,6 +6,7 @@ const {
   SUPPLIED_LEAF_HASH,
   SUPPLIED_PAYLOAD,
   SUPPLIED_SHARD_LEAF,
+  sha256LeafRecord,
   sha256Payload,
   verifyShardLeaf,
 } = require("./shard_leaf");
@@ -27,11 +28,12 @@ test("supplied shard payload hash is correct", () => {
         "42a8b7ddc038e24cd2d3efa8e5adeaa54d11e5f3b3e4483e326da5a7a98936dd",
       payloadHashMatches: true,
       leafPayloadHashMatches: true,
+      leafHash:
+        "b142bb792500d7d51f9ce39c8225eaf5e1908ddb4577881e86a989ad03e6076e",
     },
   );
 });
 
-test("supplied leaf hash is retained for external canonicalization", () => {
-  assert.match(SUPPLIED_LEAF_HASH, /^[0-9a-f]{64}$/);
-  assert.equal(SUPPLIED_LEAF_HASH.length, 64);
+test("supplied leaf hash matches the serialized leaf record", () => {
+  assert.equal(sha256LeafRecord(SUPPLIED_SHARD_LEAF), SUPPLIED_LEAF_HASH);
 });
