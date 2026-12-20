@@ -1,2 +1,21 @@
 # Throne-leger-newberryink
-curl -s http://127.0.0.1:8080/ledger | python3 -m json.tool echo curl -s http://127.0.0.1:8080/reconcile | python3 -m json.tool
+
+The repository includes a dependency-free in-memory transaction ledger and
+validation suite. Run it with Node.js:
+
+```sh
+node --test ledger.test.js
+```
+
+The ledger exposes `Blockchain`, `ApiGateway`, and `ScriptBytecodeEngine` from
+`ledger.js`. Transactions are validated before entering the pending pool or
+registry; commits produce hash-linked blocks, and empty commits are rejected.
+
+The Python wire-verification utility remains separate and never submits a
+payment.
+
+The supplied shard-leaf payload and its payload hash can be checked with:
+
+```sh
+node --test shard_leaf.test.js
+```
