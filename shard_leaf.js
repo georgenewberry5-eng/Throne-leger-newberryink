@@ -21,7 +21,7 @@ const SUPPLIED_PAYLOAD = Object.freeze({
 });
 
 const SUPPLIED_LEAF_HASH =
-  "c562b647ac6e49493c167d7fb74e2c9c2923f38ffb1f1644f1ea341a497fbcd1";
+  "b142bb792500d7d51f9ce39c8225eaf5e1908ddb4577881e86a989ad03e6076e";
 
 function sha256Json(value) {
   return createHash("sha256")
@@ -38,6 +38,10 @@ function sha256Payload(payload) {
   return sha256Json(canonical);
 }
 
+function sha256LeafRecord(leafRecord) {
+  return sha256Json(leafRecord);
+}
+
 function verifyShardLeaf(payload, leafRecord, suppliedPayloadHash) {
   const payloadHash = sha256Payload(payload);
 
@@ -48,6 +52,7 @@ function verifyShardLeaf(payload, leafRecord, suppliedPayloadHash) {
       payloadHash === suppliedPayloadHash,
     leafPayloadHashMatches:
       leafRecord.payload_hash === payloadHash,
+    leafHash: sha256LeafRecord(leafRecord),
   };
 }
 
@@ -55,6 +60,7 @@ module.exports = {
   SUPPLIED_LEAF_HASH,
   SUPPLIED_PAYLOAD,
   SUPPLIED_SHARD_LEAF,
+  sha256LeafRecord,
   sha256Payload,
   verifyShardLeaf,
 };
