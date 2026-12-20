@@ -34,5 +34,18 @@ node --test shard_leaf.test.js
 Run all JavaScript tests with:
 
 ```sh
-node --test *.test.js
+npm test
 ```
+
+### Deployment preparation
+
+Deployment templates are provided for Render (`render.yaml`), Fly.io
+(`fly.toml` and `Dockerfile`), and AWS App Runner
+(`deploy/aws/apprunner.yaml`). They are prepared only; no cloud resources have
+been created. AWS requires an App Runner GitHub connection, and Fly.io requires
+a unique app name in `fly.toml`.
+
+**These templates are not production-ready:** the transaction and books
+endpoints do not require authentication, and ledger data exists only in
+memory. Do not deploy them publicly with real or sensitive financial records.
+Public cloud deployments may incur charges.

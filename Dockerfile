@@ -1,0 +1,12 @@
+FROM node:22-alpine
+
+ENV HOST=0.0.0.0 \
+    NODE_ENV=production \
+    PORT=3000
+
+WORKDIR /app
+COPY --chown=node:node package.json ledger.js server.js ./
+EXPOSE 3000
+USER node
+
+CMD ["npm", "start"]
