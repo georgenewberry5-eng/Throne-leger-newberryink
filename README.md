@@ -14,7 +14,8 @@ registry; commits produce hash-linked blocks, and empty commits are rejected.
 The Python wire-verification utility remains separate and never submits a
 payment.
 
-The supplied shard-leaf payload and its payload hash can be checked with:
+The supplied shard-leaf payload hash and serialized leaf-record hash can be
+checked with:
 
 ```sh
 node --test shard_leaf.test.js
