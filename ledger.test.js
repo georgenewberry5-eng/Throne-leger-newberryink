@@ -124,6 +124,37 @@ test("rejects duplicate identifiers from pending and committed transactions", as
   assert.equal(entries.length, 1);
 });
 
+test("rejects direct invalid and duplicate pending appends", () => {
+  const { blockchain } = setup();
+
+  assert.throws(
+    () => blockchain.appendPendingEntry(validPayload({ amount: -1 })),
+    /Amount cannot be negative/,
+  );
+  assert.equal(blockchain.pendingEntries.length, 0);
+
+  blockchain.appendPendingEntry(validPayload());
+  assert.throws(
+    () => blockchain.appendPendingEntry(validPayload()),
+    /Duplicate transaction identifier/,
+  );
+  assert.equal(blockchain.pendingEntries.length, 1);
+});
+
+test("detects committed duplicates when the gateway entry list is empty", async () => {
+  const blockchain = new Blockchain();
+  blockchain.appendPendingEntry(validPayload());
+  blockchain.commitPendingEntries();
+
+  const apiGateway = new ApiGateway(blockchain, []);
+  const response = await apiGateway.handlePostTransactionRoute({
+    body: { payload: validPayload() },
+  });
+
+  assert.equal(response.statusCode, 409);
+  assert.equal(blockchain.pendingEntries.length, 0);
+});
+
 test("rejects empty commits", async () => {
   const { apiGateway } = setup();
   assert.equal((await apiGateway.handleCommitBlocksRoute()).statusCode, 422);
