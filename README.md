@@ -71,3 +71,10 @@ checked with:
 ```sh
 node --test shard_leaf.test.js
 ```
+
+`verification/BLOCKO_GENESIS_WALLET_V002.json` is an additive structural
+evidence register that preserves V001. Its exact P01 payload digest is
+recomputed by the V002 tests; full Merkle-root verification remains pending
+until complete shard hashes, pool payloads, and construction rules are
+available. The declared proof checks are requirements, not claims that those
+checks have passed.
