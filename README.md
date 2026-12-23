@@ -40,6 +40,20 @@ unless the approval batch ID exactly matches the submitted batch ID. Keep
 credentials out of source control and reconcile every partial provider
 response before retrying.
 
+For the `production` GitHub Actions environment, configure these environment
+secrets. Use repository secrets only if the workflow is explicitly designed
+to read them rather than the environment-scoped secrets:
+
+- `ZEROHASH_API_PUBLIC_KEY`
+- `ZEROHASH_API_PASSPHRASE`
+- `ZEROHASH_API_PRIVATE_KEY_B64`
+- `ZEROHASH_PAYOR_PARTICIPANT_CODE`
+- `ZEROHASH_BENEFICIARY_PARTICIPANT_CODE`
+- `ZEROHASH_EXTERNAL_ACCOUNT_ID`
+
+`ZEROHASH_ORIGINATOR_PARTICIPANT_CODE` is optional unless the originator
+participant code is required for the payout account configuration.
+
 The supplied shard-leaf payload hash and serialized leaf-record hash can be
 checked with:
 
