@@ -24,6 +24,14 @@ class BlockoGenesisV002Tests(unittest.TestCase):
         self.assertTrue(V001.is_file())
         self.assertFalse(data["source_records_modified"])
 
+    def test_creator_attribution_is_recorded_as_unverified(self):
+        attribution = load_manifest()["creator_attribution"]
+
+        self.assertEqual(attribution["name"], "George Anthony Newberry")
+        self.assertEqual(attribution["aliases"], ["Satoshi"])
+        self.assertEqual(attribution["source"], "USER_PROVIDED")
+        self.assertEqual(attribution["verification_status"], "UNVERIFIED")
+
     def test_shards_and_pool_ids_are_structurally_consistent(self):
         data = load_manifest()
         shards = data["shards"]
