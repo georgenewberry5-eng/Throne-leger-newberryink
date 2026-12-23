@@ -49,6 +49,27 @@ class BlockoGenesisV002Tests(unittest.TestCase):
             data["reported_total_units"],
         )
 
+    def test_reported_leaf_prefixes_match_pool_assignments(self):
+        data = load_manifest()
+        leaves = [
+            leaf
+            for shard in data["shards"]
+            for leaf in shard["reported_leaves"]
+        ]
+        pools = [
+            pool
+            for shard in data["shards"]
+            for pool in shard["pools"]
+        ]
+
+        self.assertEqual(len(leaves), 14)
+        self.assertEqual([leaf["pool_id"] for leaf in leaves], pools)
+        for leaf in leaves:
+            self.assertRegex(
+                leaf["reported_hash_prefix"],
+                r"^[0-9a-f]{16}\.\.\.$",
+            )
+
     def test_p01_payload_digest_is_recomputed(self):
         data = load_manifest()
         payload = json.dumps(

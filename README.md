@@ -77,7 +77,8 @@ evidence register that preserves V001. Its exact P01 payload digest is
 recomputed by the V002 tests; full Merkle-root verification remains pending
 until complete shard hashes, pool payloads, and construction rules are
 available. The declared proof checks are requirements, not claims that those
-checks have passed.
+checks have passed. Supplied per-pool hash prefixes are recorded as truncated
+evidence labels and are not treated as complete digests.
 
 The V002 creator attribution lists George Anthony Newberry and the alias
 "Satoshi" as user-provided and unverified; it is not an independently verified

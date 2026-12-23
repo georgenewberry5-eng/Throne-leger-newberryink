@@ -57,6 +57,23 @@
         "P02",
         "P03"
       ],
+      "reported_leaves": [
+        {
+          "leaf_label": "Leaf 0A",
+          "pool_id": "P01",
+          "reported_hash_prefix": "8c47f91ab55d2e10..."
+        },
+        {
+          "leaf_label": "Leaf 0B",
+          "pool_id": "P02",
+          "reported_hash_prefix": "72914ced6380baf3..."
+        },
+        {
+          "leaf_label": "Leaf 0C",
+          "pool_id": "P03",
+          "reported_hash_prefix": "f04b7e219ca6dd8a..."
+        }
+      ],
       "reported_hash_prefix": "e95d82d215cc35db..."
     },
     {
@@ -66,6 +83,18 @@
         "P04",
         "P05"
       ],
+      "reported_leaves": [
+        {
+          "leaf_label": "Leaf 1A",
+          "pool_id": "P04",
+          "reported_hash_prefix": "937a10c4bb6728e1..."
+        },
+        {
+          "leaf_label": "Leaf 1B",
+          "pool_id": "P05",
+          "reported_hash_prefix": "2d8ef043c97a554d..."
+        }
+      ],
       "reported_hash_prefix": "36f91a0e2b8b177b..."
     },
     {
@@ -73,6 +102,13 @@
       "units": 88400000,
       "pools": [
         "P06"
+      ],
+      "reported_leaves": [
+        {
+          "leaf_label": "Leaf 2A",
+          "pool_id": "P06",
+          "reported_hash_prefix": "b1844c91ed70a2f8..."
+        }
       ],
       "reported_hash_prefix": "5341c40ac09279a8..."
     },
@@ -83,6 +119,18 @@
         "P07",
         "P08"
       ],
+      "reported_leaves": [
+        {
+          "leaf_label": "Leaf 3A",
+          "pool_id": "P07",
+          "reported_hash_prefix": "c642bd12a87f1014..."
+        },
+        {
+          "leaf_label": "Leaf 3B",
+          "pool_id": "P08",
+          "reported_hash_prefix": "4e17cf90db529ac6..."
+        }
+      ],
       "reported_hash_prefix": "6a24408091211bcb..."
     },
     {
@@ -90,6 +138,13 @@
       "units": 45000000,
       "pools": [
         "P09"
+      ],
+      "reported_leaves": [
+        {
+          "leaf_label": "Leaf 4A",
+          "pool_id": "P09",
+          "reported_hash_prefix": "19dc65abf3427e41..."
+        }
       ],
       "reported_hash_prefix": "3d0e69cc8d37643e..."
     },
@@ -100,6 +155,18 @@
         "P10",
         "P11"
       ],
+      "reported_leaves": [
+        {
+          "leaf_label": "Leaf 5A",
+          "pool_id": "P10",
+          "reported_hash_prefix": "a5119d73ce640f92..."
+        },
+        {
+          "leaf_label": "Leaf 5B",
+          "pool_id": "P11",
+          "reported_hash_prefix": "68ef0241b9dd713c..."
+        }
+      ],
       "reported_hash_prefix": "535fa4784732b449..."
     },
     {
@@ -107,6 +174,13 @@
       "units": 19500000,
       "pools": [
         "P12"
+      ],
+      "reported_leaves": [
+        {
+          "leaf_label": "Leaf 6A",
+          "pool_id": "P12",
+          "reported_hash_prefix": "7fc32b1dea4975a0..."
+        }
       ],
       "reported_hash_prefix": "ec9e3b47cadfa24b..."
     },
@@ -116,6 +190,18 @@
       "pools": [
         "P13",
         "P14"
+      ],
+      "reported_leaves": [
+        {
+          "leaf_label": "Leaf 7A",
+          "pool_id": "P13",
+          "reported_hash_prefix": "d8084512fa76cc3e..."
+        },
+        {
+          "leaf_label": "Leaf 7B",
+          "pool_id": "P14",
+          "reported_hash_prefix": "31bcf7d9184ad620..."
+        }
       ],
       "reported_hash_prefix": "90ef576c305dc58d..."
     }
@@ -169,5 +255,5 @@
     "unassigned_reserve_units": 334100000,
     "reserve_allocation_authorized": false
   },
-  "verification_note": "Structural manifest checks and the exact P01 payload digest are recorded as passing. Full cryptographic root verification remains pending because complete shard hashes, all pool payloads, and the Merkle construction rules have not been supplied. Abbreviated hash prefixes are evidence labels only and are not treated as complete digests. Declared proof checks are listed as required checks, not asserted as executed or passed."
+  "verification_note": "Structural manifest checks and the exact P01 payload digest are recorded as passing. The supplied per-pool leaf hash prefixes are preserved as truncated evidence labels only. Full cryptographic root verification remains pending because complete leaf and shard hashes, all pool payloads, and the Merkle construction rules have not been supplied. Abbreviated hash prefixes are not treated as complete digests. Declared proof checks are listed as required checks, not asserted as executed or passed."
 }
