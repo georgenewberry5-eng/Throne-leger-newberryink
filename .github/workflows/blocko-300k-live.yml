@@ -1,0 +1,121 @@
+name: BLOCKO 300K Production Payout
+
+on:
+  workflow_dispatch:
+    inputs:
+      batch_id:
+        description: "Approved batch ID"
+        required: true
+        type: string
+        default: "BLOCKO-300K-001"
+      approval_id:
+        description: "Exact live approval ID"
+        required: true
+        type: string
+      confirm_live:
+        description: "Type SUBMIT BLOCKO-300K-001 to confirm"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blocko-300k-production
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out approved source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run regression tests
+        run: |
+          python -m unittest -v \
+            test_zerohash_payouts.py \
+            tests.test_blocko_300k_batch
+          node --test ledger.test.js shard_leaf.test.js
+
+  submit:
+    needs: tests
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      inputs.batch_id == 'BLOCKO-300K-001' &&
+      inputs.approval_id == 'BLOCKO-300K-001' &&
+      inputs.confirm_live == 'SUBMIT BLOCKO-300K-001'
+
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out approved source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify production configuration
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os
+          required = [
+              "ZEROHASH_API_PUBLIC_KEY",
+              "ZEROHASH_API_PASSPHRASE",
+              "ZEROHASH_API_PRIVATE_KEY_B64",
+              "ZEROHASH_PAYOR_PARTICIPANT_CODE",
+              "ZEROHASH_BENEFICIARY_PARTICIPANT_CODE",
+              "ZEROHASH_EXTERNAL_ACCOUNT_ID",
+          ]
+          missing = [key for key in required if not os.getenv(key)]
+          if missing:
+              print("Missing required production secrets:")
+              for key in missing:
+                  print(f" - {key}")
+              raise SystemExit(1)
+
+          assert os.environ["ZEROHASH_ENV"] == "prod"
+          assert os.environ["BLOCKO_ONEPAY_LIVE_ENABLED"] == "true"
+          print("Production configuration present; secret values not displayed.")
+          PY
+        env:
+          ZEROHASH_ENV: prod
+          BLOCKO_ONEPAY_LIVE_ENABLED: "true"
+          ZEROHASH_API_PUBLIC_KEY: ${{ secrets.ZEROHASH_API_PUBLIC_KEY }}
+          ZEROHASH_API_PASSPHRASE: ${{ secrets.ZEROHASH_API_PASSPHRASE }}
+          ZEROHASH_API_PRIVATE_KEY_B64: ${{ secrets.ZEROHASH_API_PRIVATE_KEY_B64 }}
+          ZEROHASH_PAYOR_PARTICIPANT_CODE: ${{ secrets.ZEROHASH_PAYOR_PARTICIPANT_CODE }}
+          ZEROHASH_BENEFICIARY_PARTICIPANT_CODE: ${{ secrets.ZEROHASH_BENEFICIARY_PARTICIPANT_CODE }}
+          ZEROHASH_EXTERNAL_ACCOUNT_ID: ${{ secrets.ZEROHASH_EXTERNAL_ACCOUNT_ID }}
+
+      - name: Submit approved batch
+        run: |
+          python zerohash_payouts.py submit \
+            "$BATCH_ID" \
+            --approve-live-batch "$APPROVAL_ID"
+        env:
+          BATCH_ID: ${{ inputs.batch_id }}
+          APPROVAL_ID: ${{ inputs.approval_id }}
+          ZEROHASH_ENV: prod
+          BLOCKO_ONEPAY_LIVE_ENABLED: "true"
+          ZEROHASH_API_PUBLIC_KEY: ${{ secrets.ZEROHASH_API_PUBLIC_KEY }}
+          ZEROHASH_API_PASSPHRASE: ${{ secrets.ZEROHASH_API_PASSPHRASE }}
+          ZEROHASH_API_PRIVATE_KEY_B64: ${{ secrets.ZEROHASH_API_PRIVATE_KEY_B64 }}
+          ZEROHASH_PAYOR_PARTICIPANT_CODE: ${{ secrets.ZEROHASH_PAYOR_PARTICIPANT_CODE }}
+          ZEROHASH_BENEFICIARY_PARTICIPANT_CODE: ${{ secrets.ZEROHASH_BENEFICIARY_PARTICIPANT_CODE }}
+          ZEROHASH_EXTERNAL_ACCOUNT_ID: ${{ secrets.ZEROHASH_EXTERNAL_ACCOUNT_ID }}
+          ZEROHASH_ORIGINATOR_PARTICIPANT_CODE: ${{ secrets.ZEROHASH_ORIGINATOR_PARTICIPANT_CODE }}
+          ZEROHASH_PAYOUT_ASSET: USDC
+          ZEROHASH_ACCOUNT_MODEL: omnibus
