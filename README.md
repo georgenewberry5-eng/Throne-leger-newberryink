@@ -78,3 +78,7 @@ recomputed by the V002 tests; full Merkle-root verification remains pending
 until complete shard hashes, pool payloads, and construction rules are
 available. The declared proof checks are requirements, not claims that those
 checks have passed.
+
+The V002 creator attribution lists George Anthony Newberry and the alias
+"Satoshi" as user-provided and unverified; it is not an independently verified
+identity claim.

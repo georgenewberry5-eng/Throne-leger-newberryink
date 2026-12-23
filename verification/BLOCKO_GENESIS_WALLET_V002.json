@@ -6,6 +6,14 @@
   "preserves": "verification/BLOCKO_GENESIS_WALLET_V001.json",
   "source_records_modified": false,
   "verification_status": "STRUCTURE_VERIFIED_CRYPTOGRAPHIC_ROOT_PENDING",
+  "creator_attribution": {
+    "name": "George Anthony Newberry",
+    "aliases": [
+      "Satoshi"
+    ],
+    "source": "USER_PROVIDED",
+    "verification_status": "UNVERIFIED"
+  },
   "vault": {
     "vault_id": "BLOCKO",
     "vault_type": "creator",
