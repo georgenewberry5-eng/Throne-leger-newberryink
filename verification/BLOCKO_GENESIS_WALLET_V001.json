@@ -65,51 +65,170 @@
       "id": "S0",
       "units": 570000000,
       "pools": ["P01", "P02", "P03"],
+      "leaves": [
+        {
+          "label": "Leaf 0A",
+          "pool_id": "P01",
+          "hash_prefix": "8c47f91ab55d2e10..."
+        },
+        {
+          "label": "Leaf 0B",
+          "pool_id": "P02",
+          "hash_prefix": "72914ced6380baf3..."
+        },
+        {
+          "label": "Leaf 0C",
+          "pool_id": "P03",
+          "hash_prefix": "f04b7e219ca6dd8a..."
+        }
+      ],
       "root_prefix": "e95d82d215cc35db..."
     },
     {
       "id": "S1",
       "units": 125000000,
       "pools": ["P04", "P05"],
+      "leaves": [
+        {
+          "label": "Leaf 1A",
+          "pool_id": "P04",
+          "hash_prefix": "937a10c4bb6728e1..."
+        },
+        {
+          "label": "Leaf 1B",
+          "pool_id": "P05",
+          "hash_prefix": "2d8ef043c97a554d..."
+        }
+      ],
       "root_prefix": "36f91a0e2b8b177b..."
     },
     {
       "id": "S2",
       "units": 88400000,
       "pools": ["P06"],
+      "leaves": [
+        {
+          "label": "Leaf 2A",
+          "pool_id": "P06",
+          "hash_prefix": "b1844c91ed70a2f8..."
+        }
+      ],
       "root_prefix": "5341c40ac09279a8..."
     },
     {
       "id": "S3",
       "units": 210000000,
       "pools": ["P07", "P08"],
+      "leaves": [
+        {
+          "label": "Leaf 3A",
+          "pool_id": "P07",
+          "hash_prefix": "c642bd12a87f1014..."
+        },
+        {
+          "label": "Leaf 3B",
+          "pool_id": "P08",
+          "hash_prefix": "4e17cf90db529ac6..."
+        }
+      ],
       "root_prefix": "6a24408091211bcb..."
     },
     {
       "id": "S4",
       "units": 45000000,
       "pools": ["P09"],
+      "leaves": [
+        {
+          "label": "Leaf 4A",
+          "pool_id": "P09",
+          "hash_prefix": "19dc65abf3427e41..."
+        }
+      ],
       "root_prefix": "3d0e69cc8d37643e..."
     },
     {
       "id": "S5",
       "units": 312000000,
       "pools": ["P10", "P11"],
+      "leaves": [
+        {
+          "label": "Leaf 5A",
+          "pool_id": "P10",
+          "hash_prefix": "a5119d73ce640f92..."
+        },
+        {
+          "label": "Leaf 5B",
+          "pool_id": "P11",
+          "hash_prefix": "68ef0241b9dd713c..."
+        }
+      ],
       "root_prefix": "535fa4784732b449..."
     },
     {
       "id": "S6",
       "units": 19500000,
       "pools": ["P12"],
+      "leaves": [
+        {
+          "label": "Leaf 6A",
+          "pool_id": "P12",
+          "hash_prefix": "7fc32b1dea4975a0..."
+        }
+      ],
       "root_prefix": "ec9e3b47cadfa24b..."
     },
     {
       "id": "S7",
       "units": 96000000,
       "pools": ["P13", "P14"],
+      "leaves": [
+        {
+          "label": "Leaf 7A",
+          "pool_id": "P13",
+          "hash_prefix": "d8084512fa76cc3e..."
+        },
+        {
+          "label": "Leaf 7B",
+          "pool_id": "P14",
+          "hash_prefix": "31bcf7d9184ad620..."
+        }
+      ],
       "root_prefix": "90ef576c305dc58d..."
     }
   ],
+  "blocko": {
+    "creator_wallet": "CW-001",
+    "network": "Nero",
+    "anchor": "Block 0",
+    "verifier": "Son Block",
+    "address": {
+      "type": "Taproot",
+      "encoding": "Bech32m"
+    },
+    "axis": [
+      "Galaxy",
+      "Mars Link",
+      "Nero",
+      "Block 0",
+      "Core",
+      "Origin"
+    ],
+    "chain": [
+      "Spark",
+      "Pre-Genesis",
+      "Genesis",
+      "Blocko"
+    ],
+    "proofs": [
+      "wallet_rules",
+      "network_checks",
+      "bech32_validation",
+      "bech32m_validation",
+      "taproot_validation",
+      "genesis_constraints",
+      "anchor_integrity"
+    ]
+  },
   "reported_total_units": 1465900000,
   "exact_p01_payload": {
     "amount": 190000000,
