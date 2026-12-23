@@ -88,8 +88,9 @@ def verify_recovered_p01_payload(payload: dict) -> dict:
         "enterprise_root_status": "PENDING",
         "pool_root_status": "PENDING",
         "shard_root_status": "PENDING",
-        "manifest_status": "INCOMPLETE",
-        "missing_pool_ids": ["P15", "P16", "P17", "P18", "P19", "P20"],
+        "manifest_status": "14_POOL_SNAPSHOT_HASH_RECOMPUTATION_PENDING",
+        "pool_count": 14,
+        "pool_ids": [f"P{number:02d}" for number in range(1, 15)],
         "offramp_readiness": "BLOCKED_PENDING_ROOTS_AND_BANK_CONFIRMATION",
     }
 

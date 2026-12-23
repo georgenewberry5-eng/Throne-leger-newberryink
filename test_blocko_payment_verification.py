@@ -17,10 +17,13 @@ class RecoveredP01PayloadTests(unittest.TestCase):
         self.assertFalse(result["historical_references_verified"])
         self.assertEqual(result["enterprise_root_status"], "PENDING")
         self.assertEqual(result["pool_root_status"], "PENDING")
-        self.assertEqual(result["manifest_status"], "INCOMPLETE")
         self.assertEqual(
-            result["missing_pool_ids"],
-            ["P15", "P16", "P17", "P18", "P19", "P20"],
+            result["manifest_status"],
+            "14_POOL_SNAPSHOT_HASH_RECOMPUTATION_PENDING",
+        )
+        self.assertEqual(
+            result["pool_ids"],
+            [f"P{i:02d}" for i in range(1, 15)],
         )
 
     def test_modified_payload_does_not_match_and_offramp_stays_blocked(self):
