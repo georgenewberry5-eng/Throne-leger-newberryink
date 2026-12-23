@@ -26,6 +26,20 @@ after a partial failure. Tests use a mock client and never contact Zero Hash:
 python -m unittest -v test_zerohash_payouts.py
 ```
 
+For a live production batch, configure the provider values and credentials in
+the process environment, set `ZEROHASH_ENV=prod` and
+`BLOCKO_ONEPAY_LIVE_ENABLED=true`, then run:
+
+```sh
+python zerohash_payouts.py submit BLOCKO-300K-001 \
+  --approve-live-batch BLOCKO-300K-001
+```
+
+The live command creates exactly three $100,000.00 tranches and refuses to run
+unless the approval batch ID exactly matches the submitted batch ID. Keep
+credentials out of source control and reconcile every partial provider
+response before retrying.
+
 The supplied shard-leaf payload hash and serialized leaf-record hash can be
 checked with:
 
