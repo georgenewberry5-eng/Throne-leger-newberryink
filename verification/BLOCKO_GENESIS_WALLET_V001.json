@@ -1,0 +1,131 @@
+{
+  "schema": "BLOCKO_GENESIS_WALLET_VERIFICATION",
+  "version": "V001",
+  "mode": "EVIDENCE_REGISTER_ONLY",
+  "source_records_modified": false,
+  "genesis_wallet": {
+    "label": "Bitcoin Genesis",
+    "address": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+    "address_type": "legacy",
+    "network": "Bitcoin",
+    "anchor_block": 0,
+    "role": "root_reference"
+  },
+  "creator_wallet": "CW-001",
+  "network": "Nero",
+  "chain_sequence": [
+    "Spark",
+    "Pre-Genesis",
+    "Genesis",
+    "BLOCKO"
+  ],
+  "genesis_merkle": {
+    "root_prefix": "e1b49f5da42c6e9f34ab0918c7f4e20d...",
+    "leaves": [
+      {
+        "leaf": "anchor_block_0",
+        "hash_prefix": "7e5f4552091a6912..."
+      },
+      {
+        "leaf": "creator_wallet_CW001",
+        "hash_prefix": "c6d8fa315b1ea3a8..."
+      },
+      {
+        "leaf": "network_nero",
+        "hash_prefix": "92ab41fc87de54a9..."
+      },
+      {
+        "leaf": "origin_core",
+        "hash_prefix": "41de09a7c8432cc5..."
+      }
+    ]
+  },
+  "global_root": {
+    "shard_count": 8,
+    "pool_count": 14,
+    "pool_ids": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14"
+    ]
+  },
+  "shards": [
+    {
+      "id": "S0",
+      "units": 570000000,
+      "pools": ["P01", "P02", "P03"],
+      "root_prefix": "e95d82d215cc35db..."
+    },
+    {
+      "id": "S1",
+      "units": 125000000,
+      "pools": ["P04", "P05"],
+      "root_prefix": "36f91a0e2b8b177b..."
+    },
+    {
+      "id": "S2",
+      "units": 88400000,
+      "pools": ["P06"],
+      "root_prefix": "5341c40ac09279a8..."
+    },
+    {
+      "id": "S3",
+      "units": 210000000,
+      "pools": ["P07", "P08"],
+      "root_prefix": "6a24408091211bcb..."
+    },
+    {
+      "id": "S4",
+      "units": 45000000,
+      "pools": ["P09"],
+      "root_prefix": "3d0e69cc8d37643e..."
+    },
+    {
+      "id": "S5",
+      "units": 312000000,
+      "pools": ["P10", "P11"],
+      "root_prefix": "535fa4784732b449..."
+    },
+    {
+      "id": "S6",
+      "units": 19500000,
+      "pools": ["P12"],
+      "root_prefix": "ec9e3b47cadfa24b..."
+    },
+    {
+      "id": "S7",
+      "units": 96000000,
+      "pools": ["P13", "P14"],
+      "root_prefix": "90ef576c305dc58d..."
+    }
+  ],
+  "reported_total_units": 1465900000,
+  "exact_p01_payload": {
+    "amount": 190000000,
+    "asset_id": "ASSET123",
+    "leaf_id": "S0-P01",
+    "pool_id": "P01",
+    "shard_id": "S0",
+    "unit": "BASE_UNIT"
+  },
+  "exact_p01_sha256": "42a8b7ddc038e24cd2d3efa8e5adeaa54d11e5f3b3e4483e326da5a7a98936dd",
+  "verification_status": "STRUCTURE_RECORDED_HASH_RECOMPUTATION_PENDING",
+  "controls": {
+    "pool_count": 14,
+    "no_p15_or_p16": true,
+    "original_records_overwritten": false,
+    "automatic_transfers": false,
+    "on_chain_actions": false
+  }
+}

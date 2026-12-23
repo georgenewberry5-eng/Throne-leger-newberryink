@@ -1,15 +1,39 @@
-"""Verify wire details locally; this script never submits a payment.
+"""Verify wire details and recovered shard payloads; never submit a payment.
 
 Set BLOCKO_RECEIVING_BANK, BLOCKO_ROUTING_NUMBER, BLOCKO_ACCOUNT_NUMBER, and
 BLOCKO_BENEFICIARY_NAME to the expected receiving-account details.
 """
 
-from dataclasses import dataclass
-from decimal import Decimal
+import base64
 import hashlib
 import json
 import os
+from dataclasses import dataclass
+from decimal import Decimal
 from typing import Optional
+
+
+RECOVERED_P01_PAYLOAD = {
+    "amount": 190000000,
+    "asset_id": "ASSET123",
+    "leaf_id": "S0-P01",
+    "pool_id": "P01",
+    "shard_id": "S0",
+    "unit": "BASE_UNIT",
+}
+RECOVERED_P01_SHA256 = (
+    "42a8b7ddc038e24cd2d3efa8e5adeaa54d11e5f3b3e4483e326da5a7a98936dd"
+)
+RECOVERED_P01_BASE64URL = (
+    "Qqi33cA44kzS0--o5a3qpU0R5fOz5Eg-Mm2lp6mJNt0"
+)
+HISTORICAL_POOL_SHARD_REFERENCES = {
+    "POOL-001": ("SHARD-001", "SHARD-002"),
+    "POOL-002": ("SHARD-003", "SHARD-004"),
+    "POOL-003": ("SHARD-005", "SHARD-006"),
+    "POOL-004": ("SHARD-007", "SHARD-008"),
+    "POOL-006": ("SHARD-013", "SHARD-014", "SHARD-015", "SHARD-016"),
+}
 
 
 @dataclass
@@ -29,6 +53,46 @@ class VerificationResult:
     passed: bool
     checks: dict
     status: str
+
+
+def verify_recovered_p01_payload(payload: dict) -> dict:
+    if not isinstance(payload, dict):
+        raise ValueError("Shard payload must be a JSON object")
+
+    encoded = json.dumps(
+        payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    ).encode("utf-8")
+    digest = hashlib.sha256(encoded).digest()
+    digest_hex = digest.hex()
+    digest_base64url = base64.urlsafe_b64encode(digest).decode("ascii").rstrip("=")
+    matches_reference = (
+        payload == RECOVERED_P01_PAYLOAD
+        and digest_hex == RECOVERED_P01_SHA256
+        and digest_base64url == RECOVERED_P01_BASE64URL
+    )
+
+    return {
+        "payload_sha256": digest_hex,
+        "payload_base64url": digest_base64url,
+        "matches_recovered_p01": matches_reference,
+        "status": (
+            "P01_PAYLOAD_HASH_MATCH"
+            if matches_reference
+            else "P01_PAYLOAD_HASH_MISMATCH"
+        ),
+        "historical_pool_shard_references": {
+            pool_id: list(shard_ids)
+            for pool_id, shard_ids in HISTORICAL_POOL_SHARD_REFERENCES.items()
+        },
+        "historical_references_verified": False,
+        "enterprise_root_status": "PENDING",
+        "pool_root_status": "PENDING",
+        "shard_root_status": "PENDING",
+        "manifest_status": "14_POOL_SNAPSHOT_HASH_RECOMPUTATION_PENDING",
+        "pool_count": 14,
+        "pool_ids": [f"P{number:02d}" for number in range(1, 15)],
+        "offramp_readiness": "BLOCKED_PENDING_ROOTS_AND_BANK_CONFIRMATION",
+    }
 
 
 def expected_wire_values() -> dict:
