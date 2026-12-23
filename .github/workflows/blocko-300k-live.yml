@@ -47,17 +47,33 @@ jobs:
 
   submit:
     needs: tests
-    if: >-
-      github.ref == 'refs/heads/main' &&
-      inputs.batch_id == 'BLOCKO-300K-001' &&
-      inputs.approval_id == 'BLOCKO-300K-001' &&
-      inputs.confirm_live == 'SUBMIT BLOCKO-300K-001'
+    if: github.ref == 'refs/heads/main'
 
     runs-on: ubuntu-latest
     environment: production
     timeout-minutes: 15
 
     steps:
+      - name: Validate live submission inputs
+        shell: bash
+        run: |
+          if [[ "$BATCH_ID" != "BLOCKO-300K-001" ]]; then
+            echo "::error::batch_id must be BLOCKO-300K-001."
+            exit 1
+          fi
+          if [[ "$APPROVAL_ID" != "BLOCKO-300K-001" ]]; then
+            echo "::error::approval_id must be BLOCKO-300K-001."
+            exit 1
+          fi
+          if [[ "$CONFIRM_LIVE" != "SUBMIT BLOCKO-300K-001" ]]; then
+            echo "::error::confirm_live must exactly match SUBMIT BLOCKO-300K-001."
+            exit 1
+          fi
+        env:
+          BATCH_ID: ${{ inputs.batch_id }}
+          APPROVAL_ID: ${{ inputs.approval_id }}
+          CONFIRM_LIVE: ${{ inputs.confirm_live }}
+
       - name: Check out approved source
         uses: actions/checkout@v4
 
