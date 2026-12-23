@@ -1,0 +1,165 @@
+{
+  "schema": "BLOCKO_GENESIS_WALLET_VERIFICATION",
+  "version": "V002",
+  "mode": "ADDITIVE_EVIDENCE_REGISTER",
+  "supersedes": null,
+  "preserves": "verification/BLOCKO_GENESIS_WALLET_V001.json",
+  "source_records_modified": false,
+  "verification_status": "STRUCTURE_VERIFIED_CRYPTOGRAPHIC_ROOT_PENDING",
+  "vault": {
+    "vault_id": "BLOCKO",
+    "vault_type": "creator",
+    "creator_wallet": "CW-001",
+    "address_type": "taproot",
+    "encoding": "bech32m",
+    "anchor": "Block 0",
+    "verifier_label": "Son Block",
+    "flow": "bidirectional",
+    "network": "Nero"
+  },
+  "axis": [
+    "Galaxy",
+    "Mars Link",
+    "Nero",
+    "Block 0",
+    "Core",
+    "Origin"
+  ],
+  "chain_sequence": [
+    "Spark",
+    "Pre-Genesis",
+    "Genesis",
+    "BLOCKO"
+  ],
+  "proof_checks_declared": [
+    "wallet_rules",
+    "network_checks",
+    "bech32_validation",
+    "bech32m_validation",
+    "taproot_validation",
+    "genesis_constraints",
+    "anchor_integrity"
+  ],
+  "shards": [
+    {
+      "id": "S0",
+      "units": 570000000,
+      "pools": [
+        "P01",
+        "P02",
+        "P03"
+      ],
+      "reported_hash_prefix": "e95d82d215cc35db..."
+    },
+    {
+      "id": "S1",
+      "units": 125000000,
+      "pools": [
+        "P04",
+        "P05"
+      ],
+      "reported_hash_prefix": "36f91a0e2b8b177b..."
+    },
+    {
+      "id": "S2",
+      "units": 88400000,
+      "pools": [
+        "P06"
+      ],
+      "reported_hash_prefix": "5341c40ac09279a8..."
+    },
+    {
+      "id": "S3",
+      "units": 210000000,
+      "pools": [
+        "P07",
+        "P08"
+      ],
+      "reported_hash_prefix": "6a24408091211bcb..."
+    },
+    {
+      "id": "S4",
+      "units": 45000000,
+      "pools": [
+        "P09"
+      ],
+      "reported_hash_prefix": "3d0e69cc8d37643e..."
+    },
+    {
+      "id": "S5",
+      "units": 312000000,
+      "pools": [
+        "P10",
+        "P11"
+      ],
+      "reported_hash_prefix": "535fa4784732b449..."
+    },
+    {
+      "id": "S6",
+      "units": 19500000,
+      "pools": [
+        "P12"
+      ],
+      "reported_hash_prefix": "ec9e3b47cadfa24b..."
+    },
+    {
+      "id": "S7",
+      "units": 96000000,
+      "pools": [
+        "P13",
+        "P14"
+      ],
+      "reported_hash_prefix": "90ef576c305dc58d..."
+    }
+  ],
+  "global_root": {
+    "shard_count": 8,
+    "pool_count": 14,
+    "pool_ids": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14"
+    ],
+    "reported_root_prefix": "e1b49f5da42c6e9f34ab0918c7f4e20d..."
+  },
+  "reported_total_units": 1465900000,
+  "exact_p01_payload": {
+    "amount": 190000000,
+    "asset_id": "ASSET123",
+    "leaf_id": "S0-P01",
+    "pool_id": "P01",
+    "shard_id": "S0",
+    "unit": "BASE_UNIT"
+  },
+  "exact_p01_sha256": "42a8b7ddc038e24cd2d3efa8e5adeaa54d11e5f3b3e4483e326da5a7a98936dd",
+  "verification_results": {
+    "eight_shards_present": true,
+    "fourteen_unique_pools_present": true,
+    "pool_ids_contiguous_P01_through_P14": true,
+    "shard_units_sum_matches_reported_total": true,
+    "p01_payload_sha256_recomputed": true,
+    "full_shard_hashes_available": false,
+    "complete_pool_payloads_available": false,
+    "merkle_construction_rules_available": false,
+    "global_merkle_root_recomputed": false
+  },
+  "controls": {
+    "original_records_overwritten": false,
+    "automatic_transfers": false,
+    "on_chain_actions": false,
+    "unassigned_reserve_units": 334100000,
+    "reserve_allocation_authorized": false
+  },
+  "verification_note": "Structural manifest checks and the exact P01 payload digest are recorded as passing. Full cryptographic root verification remains pending because complete shard hashes, all pool payloads, and the Merkle construction rules have not been supplied. Abbreviated hash prefixes are evidence labels only and are not treated as complete digests. Declared proof checks are listed as required checks, not asserted as executed or passed."
+}
