@@ -81,9 +81,17 @@ jobs:
           ]
           missing = [key for key in required if not os.getenv(key)]
           if missing:
-              print("Missing required production secrets:")
+              print("Missing required production environment secrets:")
               for key in missing:
                   print(f" - {key}")
+              print(
+                  "Configure them for the 'production' environment, not only as "
+                  "repository secrets."
+              )
+              print(
+                  "GitHub CLI setup example: "
+                  "gh secret set NAME --env production"
+              )
               raise SystemExit(1)
 
           assert os.environ["ZEROHASH_ENV"] == "prod"
