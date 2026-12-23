@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import base64
 import hashlib
 import hmac
@@ -362,6 +363,10 @@ def submit_batch(plan, client, explicit_approval):
         raise PermissionError("Explicit approval required")
     if os.getenv("BLOCKO_ONEPAY_LIVE_ENABLED", "").lower() != "true":
         raise PermissionError("Live submission is not enabled")
+    if client.config.environment != "prod":
+        raise PermissionError(
+            "Live submission requires ZEROHASH_ENV=prod"
+        )
 
     _validate_plan_for_submission(plan, client.config)
 
@@ -389,3 +394,47 @@ def submit_batch(plan, client, explicit_approval):
         "accepted": accepted,
         "settled": False,
     }
+
+
+def _build_parser():
+    parser = argparse.ArgumentParser(
+        description="Prepare or submit a Zero Hash payout batch"
+    )
+    subcommands = parser.add_subparsers(dest="command", required=True)
+
+    prepare = subcommands.add_parser("prepare", help="Prepare a review-only plan")
+    prepare.add_argument("batch_id")
+
+    submit = subcommands.add_parser("submit", help="Submit a live production batch")
+    submit.add_argument("batch_id")
+    submit.add_argument(
+        "--approve-live-batch",
+        required=True,
+        metavar="BATCH_ID",
+        help="Exact approval and batch ID, for example BLOCKO-300K-001",
+    )
+    return parser
+
+
+def main(argv=None):
+    args = _build_parser().parse_args(argv)
+
+    if args.command == "prepare":
+        plan = prepare_batch(args.batch_id, False)
+        print(json.dumps(asdict(plan), indent=2))
+        return 0
+
+    if args.approve_live_batch != args.batch_id:
+        raise PermissionError(
+            "Approval batch ID must exactly match the submission batch ID"
+        )
+
+    client = ZeroHashClient()
+    plan = prepare_batch(args.batch_id, True, client.config)
+    result = submit_batch(plan, client, True)
+    print(json.dumps(result, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

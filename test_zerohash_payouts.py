@@ -12,7 +12,7 @@ from zerohash_payouts import (
 
 
 CONFIG = Config(
-    environment="cert",
+    environment="prod",
     payor_code="PAYOR",
     beneficiary_code="BENEFICIARY",
     external_account_id="ACCOUNT",
@@ -72,7 +72,7 @@ class ZeroHashBatchTests(unittest.TestCase):
 
     def test_rejects_client_configuration_mismatch(self):
         other_config = Config(
-            environment="cert",
+            environment="prod",
             payor_code="OTHER",
             beneficiary_code="BENEFICIARY",
             external_account_id="ACCOUNT",
@@ -125,6 +125,21 @@ class ZeroHashBatchTests(unittest.TestCase):
         client = FakeClient()
         with patch.dict(os.environ, {"BLOCKO_ONEPAY_LIVE_ENABLED": "true"}):
             with self.assertRaisesRegex(PermissionError, "blocked"):
+                submit_batch(plan, client, True)
+        self.assertEqual(client.events, [])
+
+    def test_live_submission_requires_production_environment(self):
+        cert_config = Config(
+            environment="cert",
+            payor_code="PAYOR",
+            beneficiary_code="BENEFICIARY",
+            external_account_id="ACCOUNT",
+        )
+        plan = prepare_batch("batch-1", True, cert_config)
+        client = FakeClient()
+        client.config = cert_config
+        with patch.dict(os.environ, {"BLOCKO_ONEPAY_LIVE_ENABLED": "true"}):
+            with self.assertRaisesRegex(PermissionError, "ZEROHASH_ENV=prod"):
                 submit_batch(plan, client, True)
         self.assertEqual(client.events, [])
 
