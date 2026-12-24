@@ -11,8 +11,19 @@ The ledger exposes `Blockchain`, `ApiGateway`, and `ScriptBytecodeEngine` from
 `ledger.js`. Transactions are validated before entering the pending pool or
 registry; commits produce hash-linked blocks, and empty commits are rejected.
 
-The Python wire-verification utility remains separate and never submits a
-payment.
+The Python wire and webhook verification utilities are separate from payout
+code and never submit payments. `zerohash_verify.py` validates the exact raw
+request body plus the millisecond timestamp, using RSA-SHA256 when configured
+and HMAC-SHA256 as the fallback. Install its RSA dependency and run its tests
+with:
+
+```sh
+python -m pip install -r requirements.txt
+python -m unittest -v test_zerohash_verify.py
+```
+
+Webhook signature verification does not provide notification idempotency;
+applications must persist processed notification IDs separately.
 
 `zerohash_payouts.py` prepares three fixed-amount payout requests and supports
 sequential submission only after every request passes provider preflight. It
